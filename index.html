@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Agentic AI Launchpad: premium animated roadmaps for freshers, 5+ year engineers, and 10+ year leaders with free resources, projects, and live hiring links.">
+  <title>Agentic AI Launchpad | Roadmaps, Free Resources, Hiring</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="networkCanvas" class="network-canvas" aria-hidden="true"></canvas>
+  <div class="cursor-glow" id="cursorGlow"></div>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <header class="site-header" id="siteHeader">
+    <a class="brand" href="#home" aria-label="Agentic AI Launchpad home">
+      <span class="brand-mark">AI</span>
+      <span>Agentic Launchpad</span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Primary navigation">
+      <a href="#roadmaps">Roadmaps</a>
+      <a href="#resources">Resources</a>
+      <a href="#projects">Projects</a>
+      <a href="#hiring">Hiring</a>
+      <a href="#proof">Job Plan</a>
+    </nav>
+
+    <a class="header-cta" href="#roadmaps">Choose Track</a>
+
+    <button class="menu-button" id="menuButton" aria-label="Open navigation" aria-expanded="false">
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <aside class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
+    <div class="mobile-menu-head">
+      <strong>Navigation</strong>
+      <button id="closeMenu" aria-label="Close navigation">x</button>
+    </div>
+    <a href="#roadmaps">Roadmaps</a>
+    <a href="#resources">Resources</a>
+    <a href="#projects">Projects</a>
+    <a href="#hiring">Hiring</a>
+    <a href="#proof">Job Plan</a>
+  </aside>
+  <div class="page-overlay" id="pageOverlay"></div>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy reveal">
+        <p class="eyebrow">From curious learner to employable Agentic AI builder</p>
+        <h1>Learn Agentic AI with a roadmap that ends in job-ready proof.</h1>
+        <p>
+          Pick your experience level, follow the weekly path, build public projects, learn from free resources, and use the hiring board to apply while your portfolio becomes stronger.
+        </p>
+        <div class="hero-actions">
+          <a class="primary-btn magnetic" href="#roadmaps">Start Roadmap</a>
+          <a class="secondary-btn magnetic" href="#hiring">View Hiring</a>
+        </div>
+        <div class="trust-row" aria-label="Roadmap features">
+          <span>3 experience paths</span>
+          <span>Free resources only</span>
+          <span>Portfolio checkpoints</span>
+        </div>
+      </div>
+
+      <div class="hero-command reveal" aria-label="Agent learning dashboard preview">
+        <div class="command-top">
+          <span></span><span></span><span></span>
+          <strong>agentic-career.json</strong>
+        </div>
+        <div class="command-grid">
+          <article>
+            <span>Current demand</span>
+            <strong>AI + Big Data</strong>
+            <p>Among the fastest-growing skill areas to 2030.</p>
+          </article>
+          <article>
+            <span>Primary output</span>
+            <strong>4 proof projects</strong>
+            <p>Agents, RAG, evaluation, deployment, and observability.</p>
+          </article>
+          <article>
+            <span>Learning mode</span>
+            <strong>Step by step</strong>
+            <p>No confusion: every module has what to learn, build, and prove.</p>
+          </article>
+        </div>
+        <div class="agent-flow">
+          <span>Foundation</span>
+          <i></i>
+          <span>Agents</span>
+          <i></i>
+          <span>Production</span>
+          <i></i>
+          <span>Hiring</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="ticker" aria-label="Agentic AI topics">
+      <div class="ticker-track">
+        <span>LLM fundamentals</span><span>Prompting</span><span>RAG</span><span>Tools</span><span>Function calling</span><span>LangGraph</span><span>CrewAI</span><span>Evaluation</span><span>Security</span><span>Deployment</span>
+        <span>LLM fundamentals</span><span>Prompting</span><span>RAG</span><span>Tools</span><span>Function calling</span><span>LangGraph</span><span>CrewAI</span><span>Evaluation</span><span>Security</span><span>Deployment</span>
+      </div>
+    </section>
+
+    <section class="section roadmaps" id="roadmaps">
+      <div class="section-head reveal">
+        <p class="section-kicker">Choose Your Path</p>
+        <h2>Three roadmaps built for different starting points.</h2>
+        <p>Each track changes the timeline, depth, project expectations, and interview strategy. Use the tabs, then expand any module for resources.</p>
+      </div>
+
+      <div class="track-tabs reveal" role="tablist" aria-label="Experience roadmap selector">
+        <button class="track-tab active" type="button" data-track="fresher">Fresher</button>
+        <button class="track-tab" type="button" data-track="mid">5+ Years</button>
+        <button class="track-tab" type="button" data-track="senior">10+ Years</button>
+      </div>
+
+      <div class="roadmap-shell reveal">
+        <aside class="track-summary" id="trackSummary"></aside>
+        <div class="module-list" id="moduleList"></div>
+      </div>
+    </section>
+
+    <section class="section resources" id="resources">
+      <div class="section-head reveal">
+        <p class="section-kicker">Best Free Resources</p>
+        <h2>Use these first so learning starts immediately.</h2>
+      </div>
+      <div class="resource-grid reveal">
+        <a class="resource-card" href="https://developers.google.com/machine-learning/crash-course" target="_blank" rel="noreferrer">
+          <span>Foundation</span>
+          <h3>Google ML Crash Course</h3>
+          <p>Free, practical ML fundamentals before jumping into LLM systems.</p>
+        </a>
+        <a class="resource-card" href="https://www.deeplearning.ai/short-courses/" target="_blank" rel="noreferrer">
+          <span>Gen AI</span>
+          <h3>DeepLearning.AI Short Courses</h3>
+          <p>Focused free courses on prompting, RAG, LangChain, evaluation, and agents.</p>
+        </a>
+        <a class="resource-card" href="https://python.langchain.com/docs/tutorials/agents/" target="_blank" rel="noreferrer">
+          <span>Agents</span>
+          <h3>LangChain Agent Tutorials</h3>
+          <p>Build tool-using agents, chains, retrieval flows, and production patterns.</p>
+        </a>
+        <a class="resource-card" href="https://langchain-ai.github.io/langgraph/tutorials/" target="_blank" rel="noreferrer">
+          <span>Orchestration</span>
+          <h3>LangGraph Tutorials</h3>
+          <p>Learn graph-based agent workflows with state, routing, memory, and human review.</p>
+        </a>
+        <a class="resource-card" href="https://github.com/microsoft/autogen" target="_blank" rel="noreferrer">
+          <span>Multi-agent</span>
+          <h3>Microsoft AutoGen</h3>
+          <p>Open-source framework for multi-agent conversations and collaborative tasks.</p>
+        </a>
+        <a class="resource-card" href="https://github.com/crewAIInc/crewAI" target="_blank" rel="noreferrer">
+          <span>Automation</span>
+          <h3>CrewAI</h3>
+          <p>Role-based agent crews for workflow automation and agent collaboration.</p>
+        </a>
+        <a class="resource-card" href="https://huggingface.co/learn/agents-course/unit0/introduction" target="_blank" rel="noreferrer">
+          <span>Agent Course</span>
+          <h3>Hugging Face Agents Course</h3>
+          <p>Free guided agent curriculum with exercises and ecosystem context.</p>
+        </a>
+        <a class="resource-card" href="https://cookbook.openai.com/" target="_blank" rel="noreferrer">
+          <span>Production</span>
+          <h3>OpenAI Cookbook</h3>
+          <p>Practical examples for structured outputs, tools, evals, retrieval, and apps.</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="section projects" id="projects">
+      <div class="section-head reveal">
+        <p class="section-kicker">Portfolio Proof</p>
+        <h2>Build these projects before you call yourself job-ready.</h2>
+      </div>
+      <div class="project-grid reveal">
+        <article class="project-card">
+          <span>01</span>
+          <h3>Personal Research Agent</h3>
+          <p>Search, summarize, cite sources, save notes, and expose a clean UI. Add tests for hallucination and source coverage.</p>
+        </article>
+        <article class="project-card">
+          <span>02</span>
+          <h3>RAG Support Assistant</h3>
+          <p>Ingest PDFs/docs, chunk, embed, retrieve, answer with citations, and show confidence plus fallback behavior.</p>
+        </article>
+        <article class="project-card">
+          <span>03</span>
+          <h3>Tool-Using Business Agent</h3>
+          <p>Connect email/calendar/CRM-style mock APIs, use function calling, validate actions, and require human approval.</p>
+        </article>
+        <article class="project-card">
+          <span>04</span>
+          <h3>Agent Evaluation Dashboard</h3>
+          <p>Track task success, latency, cost, failure reason, prompt versions, and regression tests across agent runs.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section hiring" id="hiring">
+      <div class="section-head reveal">
+        <p class="section-kicker">Latest Hiring Update</p>
+        <h2>Apply while learning. The market rewards visible builders.</h2>
+        <p>Updated for May 17, 2026. Job posts change quickly, so the board includes both fresh examples and live search links.</p>
+      </div>
+
+      <div class="hiring-layout reveal">
+        <article class="market-card">
+          <h3>Market signal</h3>
+          <p>The World Economic Forum reports AI and big data among the fastest-growing skill areas toward 2030, and AI/ML specialist roles among high-growth roles.</p>
+          <a href="https://www.weforum.org/stories/2025/01/future-of-jobs-report-2025-the-fastest-growing-and-declining-jobs/" target="_blank" rel="noreferrer">Read WEF report</a>
+        </article>
+        <div class="job-board">
+          <a class="job-card" href="https://jobs.accel.com/companies/docusign/jobs/78640737-agentic-ai-engineer" target="_blank" rel="noreferrer">
+            <span>Posted May 13, 2026</span>
+            <h3>Docusign - Agentic AI Engineer</h3>
+            <p>Agent orchestration layer, AWS, Snowflake, dbt, Airflow.</p>
+          </a>
+          <a class="job-card" href="https://www.linkedin.com/jobs/view/principal-machine-learning-engineer-agentic-ai-at-zillow-4390396078" target="_blank" rel="noreferrer">
+            <span>Crawled Apr 2026</span>
+            <h3>Zillow - Principal ML Engineer, Agentic AI</h3>
+            <p>Large-scale multimodal agentic experiences, Voice AI, and deep research.</p>
+          </a>
+          <a class="job-card" href="https://de.linkedin.com/jobs/view/principal-agentic-ai-engineer-architect-at-ai-coe-f-m-d-at-sap-4383922293" target="_blank" rel="noreferrer">
+            <span>Crawled May 2026</span>
+            <h3>SAP - Principal Agentic AI Engineer / Architect</h3>
+            <p>Enterprise-grade agentic AI architecture and technical ownership.</p>
+          </a>
+          <a class="job-card" href="https://www.linkedin.com/jobs/search/?keywords=Agentic%20AI%20Engineer" target="_blank" rel="noreferrer">
+            <span>Live search</span>
+            <h3>LinkedIn Agentic AI roles</h3>
+            <p>Search fresh openings and set alerts for Agentic AI Engineer.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section proof" id="proof">
+      <div class="section-head reveal">
+        <p class="section-kicker">Job Conversion Plan</p>
+        <h2>A roadmap alone does not get jobs. Proof, interviews, and applying do.</h2>
+      </div>
+      <div class="conversion-grid reveal">
+        <article>
+          <strong>Weeks 1-4</strong>
+          <h3>Learn + publish notes</h3>
+          <p>Post concise GitHub notes for every module. Recruiters should see consistency, not just certificates.</p>
+        </article>
+        <article>
+          <strong>Weeks 5-10</strong>
+          <h3>Ship 2 projects</h3>
+          <p>Deploy with README, architecture diagram, demo video, eval table, and clear limitations.</p>
+        </article>
+        <article>
+          <strong>Weeks 11-14</strong>
+          <h3>Interview practice</h3>
+          <p>Prepare Python, APIs, vector DBs, LLM tradeoffs, agent failure modes, security, cost, and evaluation.</p>
+        </article>
+        <article>
+          <strong>Every week</strong>
+          <h3>Apply with evidence</h3>
+          <p>Send role-specific applications with a project link matching the company problem. Track follow-ups.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Agentic AI Launchpad - roadmap, resources, projects, hiring</span>
+    <a href="#home">Back to top</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
